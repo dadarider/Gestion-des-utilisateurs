@@ -1,47 +1,93 @@
-API de Gestion des utilisateurs
-📌 Fonctionnalités
-📄 Créer un utilisateur avec nom, email et mot de passe (crypté avec BCrypt).
-📋 Consulter la liste des utilisateurs. (Authentification exigée)
-📝 Mettre à jour un utilisateur. (Authentification exigée)
-🗑️ Supprimer un utilisateur. (Authentification exigée)
-🗑️ Authentification : Un utilisateur peut se connecter via son email et son mot de passe.
-Prérequis :
+#  API de Gestion des Utilisateurs
 
-IDE recommandé : IntelliJ IDEA Outils de test : Swagger UI ou Postman Environnement : JDK 21 et Maven Importation du projet : Ouvrir le dossier du projet dans IntelliJ IDEA Laisser l'IDE configurer les dépendances automatiquement
+Bienvenue sur le projet **API de Gestion des Utilisateurs** !  
+Cette application Spring Boot permet de gérer des utilisateurs avec authentification sécurisée et interface de test Swagger.
 
-Créer une base de données PostgreSQL nommée usermanagment via pgAdmin, ou alors vous pouvez aussi aussi créer une base de donnée avec un autre nom, il vous suffira juste de modifier les informations de l'application dans le fichier "application.properties" ou "application.yml" pour les adapter aux votres.
+---
 
-Compilation et lancement : Compiler le projet Lancer l'application via la classe principale (annotée @SpringBootApplication) en utilisant le bouton "run" de votre IDE intellij
+##  Fonctionnalités
 
-🚀 url pour tester l'application sur swagger Accès à l'interface Swagger : Ouvrir un navigateur web Accéder à : 👉 http://localhost:8080/swagger-ui.html ou 👉 http://localhost:8080/swagger-ui/index.html
+- **Créer un utilisateur** : nom, email, mot de passe (crypté BCrypt), rôle.
+- **Consulter la liste des utilisateurs** *(authentification requise)*.
+- **Mettre à jour un utilisateur** *(authentification requise)*.
+- **Supprimer un utilisateur** *(authentification requise)*.
+- **Authentification** : connexion via email et mot de passe.
 
-Instruction pour les test sur swagger:
+---
 
-Après avoir démarrer le projet, bien vouloir utiliser ces liens http://localhost:8080/swagger-ui/index.html#/ ou ceci http://localhost:8080/swagger-ui/index.html pour avoir accès à l’interface graphique de swagger puis créer un utilisateur (avec pour rôle ADMIN) sur l’API POST /api/auth/register Ajouter un nouveau utilisateur avec par exemple les données suivantes : 
-{ 
-  "username": "username", 
-  "email": "email@gmail.com", 
-  "password": "password", 
-  "role": "ADMIN" 
-}
+##  Prérequis
 
-Response body : Vous verez l'utilisateur que vous venez de créer avec les détails Code réponse : 200 OK
+- **IDE recommandé** : IntelliJ IDEA  
+- **Outils de test** : Swagger UI ou Postman  
+- **Environnement** : JDK 21, Maven  
+- **Base de données** : PostgreSQL (nom par défaut : `usermanagment`)
 
-Ensuite utilisez exactement ces mêmes données ci-dessus que vous avez renseignés pour vous authentifier à travers l’API POST/api/auth/login, une fois connecté utilisez le token qui ous sera genéré sur Authorize(un symbole de cadenas) puis coller uniquement le token du genre(HYjjsbdk5rzfgbjfe6...) dans le champ value qui vous sera proposé ensuite cliquez sur close tout en restant connecté car c’est une fois authentifié que vous pouvez tester toutes les autres API car elles exigent d’être d’abord authentifiées avant de faire toutes opérations sur les autres API.
+> **Astuce** : Vous pouvez choisir un autre nom de base, il suffit d’adapter le fichier `application.properties` ou `application.yml`.
 
-Tester un endpoint (exemple PUT) : CAS DE MISE A JOUR D'UN UTILISATEUR Dans Swagger UI : Sélectionner le contrôleur PUT Met à jour un utilisateur Cliquer sur "PUT" pour développer la section Cliquer sur "Try it out" Dans le corps de la requête : Remplacer le contenu exemple par vos données Exemple : 
-{ "username": "user100", 
-  "email": "email@gmail.com", 
-  "password": "password", 
-  "role": "ADMIN" 
-}
+---
 
-Supprimer l'id (généré automatiquement) Renseigner les champs obligatoires (titre, description, statut)
+## ⚡ Installation & Lancement
 
-Cliquer sur "Execute" Vérifier la réponse "les nouvelles données mise à jour" si tout s'est bien passé
+1. **Cloner le projet** et ouvrir dans IntelliJ IDEA.
+2. **Laisser l’IDE configurer les dépendances** automatiquement.
+3. **Créer la base PostgreSQL** via pgAdmin ou en ligne de commande :
+   ```bash
+   createdb usermanagment
+   ```
+4. **Configurer la connexion** dans `application.properties` si besoin.
+5. **Compiler et lancer** l’application via la classe principale (`@SpringBootApplication`) ou le bouton "Run" de l’IDE.
 
-Response body : Vous verez la tache que vous venez de créer avec les détails Code réponse : 200 OK
+---
+##  Tester l’API avec Swagger
 
-NB : Veuillez à bien respecter l'étape d'authentification car ce n'est qu'une fois authentifié que vous pourrez exécuter toutes les autres requettes car la seule requette disponible sans authentification est la requête: POST /api/auth/register Ajouter un nouveau utilisateur
+- Accéder à l’interface Swagger :
+  - [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+  - [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
 
-pour exécuter les autres il vous faut être authentifié.
+###  Étapes de test
+
+1. **Créer un utilisateur ADMIN** via `POST /api/auth/register` :
+   ```json
+   {
+     "username": "username",
+     "email": "email@gmail.com",
+     "password": "password",
+     "role": "ADMIN"
+   }
+   ```
+   > Vous recevrez l’utilisateur créé en réponse (code 200 OK).
+
+2. **S’authentifier** via `POST /api/auth/login` avec les mêmes identifiants.  
+   Récupérez le token généré.
+
+3. **Autoriser Swagger** :
+   - Cliquez sur le cadenas "Authorize"
+   - Collez le token (ex : `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`)
+   - Cliquez sur "Close"
+
+4. **Tester les autres endpoints** (exemple : mise à jour d’un utilisateur via `PUT`) :
+   ```json
+   {
+     "username": "user100",
+     "email": "email@gmail.com",
+     "password": "password",
+     "role": "ADMIN"
+   }
+   ```
+   > Supprimez l’id si présent, renseignez les champs obligatoires, puis cliquez sur "Execute".
+
+---
+
+## Remarques importantes
+
+- **L’authentification est obligatoire** pour toutes les requêtes sauf `POST /api/auth/register`.
+- **Gardez votre token actif** pour tester les autres opérations.
+- **En cas de problème**, vérifiez la configuration de la base de données et les logs de l’application.
+
+---
+
+## 📬 Contact
+
+Pour toute question ou suggestion, n’hésitez pas à ouvrir une issue ou à me contacter. +237 691966716
+
+---
